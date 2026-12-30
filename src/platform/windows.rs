@@ -2260,6 +2260,20 @@ pub fn is_win_10_or_greater() -> bool {
 }
 
 pub fn bootstrap() -> bool {
+    if Config::get_option("custom-client-defaults-applied") != "Y" {
+        if Config::get_option("custom-rendezvous-server").is_empty() {
+            Config::set_option("custom-rendezvous-server".into(), "124.223.103.135".into());
+        }
+        if Config::get_option("key").is_empty() {
+            Config::set_option(
+                "key".into(),
+                "9jqsr7YiFJbFuaSj5+G0g9ZpLAwSa28GSi7ahdC0QBA=".into(),
+            );
+        }
+        Config::set_option("custom-client-defaults-applied".into(), "Y".into());
+        crate::ui_interface::refresh_options();
+    }
+
     if let Ok(lic) = get_license_from_exe_name() {
         *config::EXE_RENDEZVOUS_SERVER.write().unwrap() = lic.host.clone();
     }
